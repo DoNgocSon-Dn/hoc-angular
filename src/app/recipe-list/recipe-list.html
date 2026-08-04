@@ -1,0 +1,162 @@
+<section class="recipe-app-page">
+  <!-- Top Banner / Header -->
+  <header class="app-header">
+    <div class="header-badge">🍽️ Thực Đơn Phong Phú</div>
+    <h1 class="app-title">Khám Phá & Chọn Món</h1>
+    <p class="app-subtitle">Danh sách các món ăn hấp dẫn</p>
+  </header>
+
+  <!-- Main Container: Master-Detail Layout -->
+  <div class="app-layout">
+    <!-- Left Column: Recipe Explorer -->
+    <main class="recipe-explorer">
+      <!-- Toolbar Card: Search & Filters -->
+      <div class="toolbar-card">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            placeholder="Tìm theo tên món ăn..."
+            [value]="searchTerm()"
+            (input)="onSearch($event)"
+            aria-label="Tìm kiếm món ăn"
+          />
+          @if (searchTerm()) {
+            <button
+              type="button"
+              class="clear-search-btn"
+              (click)="clearSearch()"
+              aria-label="Xóa tìm kiếm"
+            >
+              ✕
+            </button>
+          }
+        </div>
+
+        <!-- Thanh lọc Danh Mục món ăn -->
+        <div class="category-tabs">
+          <button
+            type="button"
+            [class.active]="selectedCategory() === 'all'"
+            (click)="setCategory('all')"
+          >
+            ✨ Tất cả
+          </button>
+          <button
+            type="button"
+            [class.active]="selectedCategory() === 'Món Việt'"
+            (click)="setCategory('Món Việt')"
+          >
+            🇻🇳 Món Việt
+          </button>
+          <button
+            type="button"
+            [class.active]="selectedCategory() === 'Món Âu'"
+            (click)="setCategory('Món Âu')"
+          >
+            🍝 Món Âu
+          </button>
+          <button
+            type="button"
+            [class.active]="selectedCategory() === 'Món Á'"
+            (click)="setCategory('Món Á')"
+          >
+            🍜 Món Á
+          </button>
+          <button
+            type="button"
+            [class.active]="selectedCategory() === 'Tráng Miệng'"
+            (click)="setCategory('Tráng Miệng')"
+          >
+            🍰 Tráng Miệng
+          </button>
+          <button
+            type="button"
+            [class.active]="selectedCategory() === 'Thức Uống'"
+            (click)="setCategory('Thức Uống')"
+          >
+            🧋 Thức Uống
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs">
+            <button
+              type="button"
+              [class.active]="filterStatus() === 'all'"
+              (click)="setFilter('all')"
+            >
+              Tất cả ({{ recipes().length }})
+            </button>
+            <button
+              type="button"
+              [class.active]="filterStatus() === 'favorite'"
+              (click)="setFilter('favorite')"
+            >
+              ❤️ Yêu thích ({{ favoriteCount() }})
+            </button>
+            <button
+              type="button"
+              [class.active]="filterStatus() === 'non-favorite'"
+              (click)="setFilter('non-favorite')"
+            >
+              🤍 Chưa thích ({{ recipes().length - favoriteCount() }})
+            </button>
+          </div>
+
+          <span class="result-count">
+            Hiển thị <strong>{{ filteredRecipes().length }}</strong> món
+          </span>
+        </div>
+      </div>
+
+      <!-- Recipe Grid -->
+      <div class="recipe-grid">
+        @for (recipe of filteredRecipes(); track recipe.id) {
+          <div
+            class="recipe-card"
+            [class.selected]="recipe.id === selectedRecipe().id"
+            (click)="chooseRecipe(recipe)"
+            role="button"
+            tabindex="0"
+            (keydown.enter)="chooseRecipe(recipe)"
+            (keydown.space)="chooseRecipe(recipe)"
+          >
+            <div class="card-thumb">
+              <img [src]="recipe.imgUrl" [alt]="recipe.name" loading="lazy" />
+              @if (recipe.isFavorite) {
+                <span class="card-heart-badge" title="Món yêu thích">❤️</span>
+              }
+            </div>
+
+            <div class="card-info">
+              <div class="card-title-row">
+                <h3 class="card-title">{{ recipe.name }}</h3>
+                @if (recipe.category) {
+                  <span class="category-tag">{{ recipe.category }}</span>
+                }
+              </div>
+              <p class="card-desc">{{ recipe.description }}</p>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h3>Không tìm thấy món ăn phù hợp</h3>
+            <p>Thử tìm kiếm từ khóa khác hoặc chuyển sang danh sách "Tất cả".</p>
+          </div>
+        }
+      </div>
+    </main>
+
+    <!-- Right Column: Sticky Recipe Detail Sidebar -->
+    <aside class="recipe-detail-sidebar">
+      <div class="sticky-wrapper">
+        <app-recipe-detail
+          [selectedRecipe]="selectedRecipe()"
+          (toggleFavorite)="toggleFavorite($event)"
+        />
+      </div>
+    </aside>
+  </div>
+</section>

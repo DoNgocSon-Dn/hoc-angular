@@ -1,12 +1,16 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NgComponentOutlet, JsonPipe } from "@angular/common"
+import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { RecipeList } from "./recipe-list/recipe-list";
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [ RecipeList],
+
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App {
-  protected readonly title = signal('hoc_angular');
+  
 }
