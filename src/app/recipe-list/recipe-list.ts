@@ -1,7 +1,8 @@
 import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RecipeModel } from '../models';
 import { MOCK_RECIPES } from '../mork-recipes';
-import { RecipeDetail } from '../recipe-detail/recipe-detail';
+import { RouterLink } from '@angular/router';
 
 const CATEGORY_MAP: Record<number, string> = {
   1: 'Món Âu', 2: 'Món Âu', 3: 'Món Việt', 4: 'Món Việt', 5: 'Thức Uống',
@@ -33,7 +34,7 @@ const INITIAL_RECIPES: RecipeModel[] = MOCK_RECIPES.map(r => ({
 
 @Component({
   selector: 'app-recipe-list',
-  imports: [RecipeDetail],
+  imports: [FormsModule, RouterLink],
   templateUrl: './recipe-list.html',
   styleUrls: ['./recipe-list.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -62,11 +63,11 @@ export class RecipeList {
       const matchesSearch = !term || r.name.toLowerCase().includes(term);
       const matchesFavorite =
         favFilter === 'all' ? true :
-        favFilter === 'favorite' ? r.isFavorite :
-        !r.isFavorite;
+          favFilter === 'favorite' ? r.isFavorite :
+            !r.isFavorite;
       const matchesCategory =
         catFilter === 'all' ? true :
-        r.category === catFilter;
+          r.category === catFilter;
 
       return matchesSearch && matchesFavorite && matchesCategory;
     });

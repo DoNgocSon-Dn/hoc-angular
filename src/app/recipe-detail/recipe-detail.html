@@ -1,69 +1,88 @@
-<section class="recipe-detail">
-  <!-- Tiêu đề món ăn & Nút Yêu thích -->
-  <div class="title-header">
-    <h2>{{ selectedRecipe().name }}</h2>
-    <div class="detail-meta-row">
-      @if (selectedRecipe().category) {
-        <span class="detail-category-badge">{{ selectedRecipe().category }}</span>
-      }
-      <button
-        type="button"
-        class="fav-toggle-btn"
-        [class.is-fav]="selectedRecipe().isFavorite"
-        (click)="onToggleFavorite()"
-      >
-        @if (selectedRecipe().isFavorite) {
-          <span>❤️ Bỏ yêu thích</span>
-        } @else {
-          <span>🤍 Thêm vào yêu thích</span>
+<section class="recipe-detail-page">
+  <div class="navigation-bar">
+    <a routerLink="/recipes" class="back-link">
+      <span class="back-icon">←</span> Quay lại danh sách công thức
+    </a>
+  </div>
+
+  @if (recipe(); as currentRecipe) {
+  <article class="recipe-detail-card">
+    <!-- Tiêu đề món ăn & Nút Yêu thích -->
+    <div class="title-header">
+      <h2>{{ currentRecipe.name }}</h2>
+      <div class="detail-meta-row">
+        @if (currentRecipe.category) {
+        <span class="detail-category-badge">{{ currentRecipe.category }}</span>
         }
-      </button>
+        <button
+          type="button"
+          class="fav-toggle-btn"
+          [class.is-fav]="currentRecipe.isFavorite"
+          (click)="onToggleFavorite()"
+        >
+          @if (currentRecipe.isFavorite) {
+            <span>❤️ Bỏ yêu thích</span>
+          } @else {
+            <span>🤍 Thêm vào yêu thích</span>
+          }
+        </button>
+      </div>
     </div>
-  </div>
 
-  <p class="recipe-desc">{{ selectedRecipe().description }}</p>
+    <p class="recipe-desc">{{ currentRecipe.description }}</p>
 
-  <!-- Hình ảnh món ăn -->
-  <div class="img-wrapper">
-    <img
-      [src]="selectedRecipe().imgUrl"
-      [alt]="selectedRecipe().name"
-    />
-  </div>
-
-  <!-- Bộ điều khiển khẩu phần -->
-  <div class="servings-controls">
-    <span class="servings-label">Số khẩu phần</span>
-    <div class="servings-actions">
-      <button
-        type="button"
-        (click)="decreaseServing()"
-        [disabled]="servings() <= 1"
-        [class.active]="servings() >= 2"
-        aria-label="Giảm khẩu phần"
-      >-</button>
-      <span class="servings-count">{{ servings() }}</span>
-      <button
-        type="button"
-        (click)="increaseServing()"
-        [class.active]="servings() >= 2"
-        aria-label="Tăng khẩu phần"
-      >+</button>
+    <!-- Hình ảnh món ăn -->
+    <div class="img-wrapper">
+      <img
+        [src]="currentRecipe.imgUrl"
+        [alt]="currentRecipe.name"
+      />
     </div>
-  </div>
 
-  <!-- Danh sách nguyên liệu -->
-  <div class="ingredients-section">
-    <h3 class="ingredients-title">THÀNH PHẦN NGUYÊN LIỆU</h3>
-    <ul class="ingredient-list">
-      @for (ingredient of Ingredients(); track ingredient.name) {
-        <li class="ingredient-item">
-          <span class="ingredient-name">{{ ingredient.name }}</span>
-          <span class="ingredient-amount">{{ ingredient.quantity }} {{ ingredient.unit }}</span>
-        </li>
-      } @empty {
-        <li class="ingredient-empty">Không có nguyên liệu nào.</li>
-      }   
-    </ul>
+    <!-- Bộ điều khiển khẩu phần -->
+    <div class="servings-controls">
+      <span class="servings-label">Số khẩu phần</span>
+      <div class="servings-actions">
+        <button
+          type="button"
+          (click)="decreaseServing()"
+          [disabled]="servings() <= 1"
+          [class.active]="servings() >= 2"
+          aria-label="Giảm khẩu phần"
+        >-</button>
+        <span class="servings-count">{{ servings() }}</span>
+        <button
+          type="button"
+          (click)="increaseServing()"
+          [class.active]="servings() >= 2"
+          aria-label="Tăng khẩu phần"
+        >+</button>
+      </div>
+    </div>
+
+    <!-- Danh sách nguyên liệu -->
+    <div class="ingredients-section">
+      <h3 class="ingredients-title">THÀNH PHẦN NGUYÊN LIỆU</h3>
+      <ul class="ingredient-list">
+        @for (ingredient of Ingredients(); track ingredient.name) {
+          <li class="ingredient-item">
+            <span class="ingredient-name">{{ ingredient.name }}</span>
+            <span class="ingredient-amount">{{ ingredient.quantity }} {{ ingredient.unit }}</span>
+          </li>
+        } @empty {
+          <li class="ingredient-empty">Không có nguyên liệu nào.</li>
+        }
+      </ul>
+    </div>
+  </article>
+  } @else {
+  <div class="not-found-card">
+    <div class="not-found-icon">🔍</div>
+    <h2>Không tìm thấy công thức này</h2>
+    <p>Công thức bạn tìm kiếm không tồn tại hoặc đã bị xóa.</p>
+    <a routerLink="/recipes" class="btn-primary">
+      Quay lại danh sách
+    </a>
   </div>
+  }
 </section>
