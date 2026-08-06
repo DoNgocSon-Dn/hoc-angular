@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+
 import { RecipeService } from './recipe';
 
 describe('RecipeService', () => {
@@ -11,10 +12,5 @@ describe('RecipeService', () => {
 
   it('should be created', () => {
     expect(service).toBeTruthy();
-  });
-
-  it('should return non-empty recipes list from getRecipes()', () => {
-    const recipes = service.getRecipes();
-    expect(recipes.length).toBeGreaterThan(0);
   });
 });

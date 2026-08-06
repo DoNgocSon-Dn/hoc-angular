@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { RecipeModel } from './models';
 import { MOCK_RECIPES } from './mork-recipes';
 
@@ -24,32 +24,32 @@ const optimizeImgUrl = (url: string): string => {
   return url;
 };
 
+const INITIAL_RECIPES: RecipeModel[] = MOCK_RECIPES.map(r => ({
+  ...r,
+  imgUrl: optimizeImgUrl(r.imgUrl),
+  category: r.category || CATEGORY_MAP[r.id] || 'Món Việt'
+}));
+
 @Injectable({
   providedIn: 'root',
 })
 export class RecipeService {
-  private recipes: RecipeModel[] = MOCK_RECIPES.map(r => ({
-    ...r,
-    imgUrl: optimizeImgUrl(r.imgUrl),
-    category: r.category || CATEGORY_MAP[r.id] || 'Món Việt'
-  }));
+  private readonly recipesSignal = signal<RecipeModel[]>(INITIAL_RECIPES);
 
-  getRecipes(): RecipeModel[] {
-    return this.recipes;
-  }
+  readonly recipes = this.recipesSignal.asReadonly();
 
   getAll(): RecipeModel[] {
-    return this.getRecipes();
+    return this.recipesSignal();
   }
 
-  getRecipeById(id: number): RecipeModel | undefined {
-    return this.recipes.find(r => r.id === id);
+  getRecipeById(recipeId: number): RecipeModel | undefined {
+    return this.recipesSignal().find(r => r.id === recipeId);
   }
 
   toggleFavorite(id: number): void {
-    const recipe = this.recipes.find(r => r.id === id);
-    if (recipe) {
-      recipe.isFavorite = !recipe.isFavorite;
-    }
+    this.recipesSignal.update(list =>
+      list.map(r => (r.id === id ? { ...r, isFavorite: !r.isFavorite } : r))
+    );
   }
 }
+
